@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>✏️ Create New Post</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Title:</label>
+        <input type="text" name="title" placeholder="Enter title" required>
+
+        <label>Author:</label>
+        <input type="text" name="author" placeholder="Enter your name" required>
+
+        <label>Content:</label>
+        <textarea name="content" placeholder="Write your blog content here..." required></textarea>
+
+        <button type="submit">Publish Post ✅</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="back">← Cancel</a>
+{% endblock %}
